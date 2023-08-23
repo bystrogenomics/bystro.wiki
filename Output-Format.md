@@ -13,6 +13,7 @@ Bystro's guiding principle in output is that it is lossless; any relationship st
 The value delimiter signifies a vector value.
 
 For instance in the below image, we have 2 samples that are heterozygous at a mutation site, and we denote that there are 2 values with ";":
+
 <img width="167" alt="Screenshot 2023-08-23 at 8 21 19 AM" src="https://github.com/bystrogenomics/bystro/assets/5543229/1442e5ae-3130-4b42-bf69-28f664117013">
 
 
@@ -20,6 +21,7 @@ For instance in the below image, we have 2 samples that are heterozygous at a mu
 The pipe ("|") delimiter signifies is used only to separate insertion and deletion values. For insertions, are a new mutation between two reference nucleotides, Bystro outputs 2 values for every track, separated by a "|", one for the disrupted reference base, and one for the next nucleotide (which is also disrupted by the insertion).
 
 For example, in the attached image the refSeq track has a Bystro-generated "siteType" field, which calculates what functional role this position in the genome has, e.g. "intronic" for an intron, "exotic" for an exon, etc. Here both bases disrupted by the intron are intronic:
+
 <img width="180" alt="Screenshot 2023-08-23 at 8 41 03 AM" src="https://github.com/bystrogenomics/bystro/assets/5543229/3628241f-e7a4-41d8-9b27-a3d820c1945b">
 
 
