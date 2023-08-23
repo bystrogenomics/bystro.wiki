@@ -35,7 +35,7 @@ In [7]: list(map(lambda x: x.split(chr(31)), output_string.split(";")))
 Out[7]: [['0', '1'], ['1', '0']]
 ```
 
-This is an advanced case: most tracks do not have such values, and since bioinformatics uses many displayable delimiters (e.g. ",", "/", "\") we chose one that no bioinformatics software would use, to avoid conflating Bystro delimiters with the original source's text value, which does not always have a 1:1 mapping with Bystro delimiters.
+This is an advanced case: most tracks do not have such values, and since bioinformatics data often included many displayable delimiters (e.g. ",", "/", "\") we chose one that no bioinformatics software would use, to avoid conflating Bystro delimiters with the original source's text value, which does not always have a 1:1 mapping with Bystro delimiters.
 
 These unit separator values are either not displayed (e.g. in Excel), or are displayed in an implementation specific way: for instance Mac terminal shows the above example as `0^_1;1^_0`.
 
