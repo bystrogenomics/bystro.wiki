@@ -43,13 +43,24 @@ These unit separator values are either not displayed (e.g. in Excel), or are dis
 Parsing a value in Bystro is quite simple. At most we can have 3 value delimiters, and they are always present in a consistent order:
 
 ```python
-row = []
-for field in row.split("\t"):
-  position_values = []
-  for pos in field.split("|"):
-    position_values.append(list(map(lambda x: x.split(chr(31)), pos.split(";")))))
-  
-  # or check if position_values is length 1 and store position_values[0] if so
-  # Values corresponding to SNVs will never have a "|" so position_values will always have only 1 entry
-  row.append(position_values)
+
+FIELD_DELIMITER = "\t"
+INDEL_DELIMITER = "|"
+POSITION_DELIMITER = ";"
+OVERLAP_DELIMITER = chr(31)
+
+DELIMITER_SEQUENCE = [
+    FIELD_DELIMITER,
+    INDEL_DELIMITER,
+    POSITION_DELIMITER,
+    OVERLAP_DELIMITER,
+]
+
+
+def parse_row(row: str, delimiters: list[str] = DELIMITER_SEQUENCE) -> list[list[list[list[str]]]]:
+    if not delimiters:
+        return row
+    else:
+        delimiter, remaining_delimiters = delimiters[0], delimiters[1:]
+        return [parse_row(chunk, remaining_delimiters) for chunk in row.split(delimiter)]
 ```
