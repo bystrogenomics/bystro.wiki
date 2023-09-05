@@ -21,4 +21,6 @@
   - We persist these values on EFS, return a path to the results
 
 4. We create a Python CLI/API tool/library function to allow the user to pull down the filtered protein abundance results using the user id and the job basename.
+  - Will require authentication just like item 2. See [get_job](https://github.com/bystrogenomics/bystro/blob/ff8a5104abd32b0e21ab479f43dbcd3e54f1a0b8/python/python/bystro/api/cli.py#L120) for another reference point. 
+  - In our case we'll want the API to get a file stream response. If the user specifies a local file path to persist to, we persist to that file path, else write to stdout.
 
