@@ -15,5 +15,7 @@
 3. The job is processed through our API server, which results in a beanstalkd submission to our cluster, where the filtering of the protein abundance file happens, resulting in a new protein abundance file written to disk, and a path for that file returned to the user.
   - We re-use the code (duplication is OK for v1) from bystro/search/save/handler.py for handling the scrolling through annotation index
   - We pull down the annotation index as in bystro/search/save/handler.py, and add the protein abundance values
-  - We persist these values on EFS, return a path to the results (could be an index id) and allow a user to search them
+  - We persist these values on EFS, return a path to the results
+
+4. A Python CLI/API tool/library function is created to allow the user to pull down the filtered protein abundance results using the user id and the job basename.
 
