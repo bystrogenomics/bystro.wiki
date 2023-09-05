@@ -1,7 +1,7 @@
 # Protein Abundance Search Design
 
 1. User has combined protein abundance - like file (combined_protein.tsv, https://fragpipe.nesvilab.org/docs/tutorial_fragpipe_outputs.html#combined_proteintsv)
-  - PK: This may not be the exact output, Leo, who made FragPipe, sent us a related, but different version of this output
+  - PK: This may not be the exact output-- the Fragpipe lab sent us a related, but different version of this output
   - CT: This is the format we should expect (except we will request the row names are gene not gene|uniprot_id):
     <img width="376" alt="Screenshot 2023-09-05 at 1 56 09 PM"  src="https://github.com/bystrogenomics/bystro/assets/5543229/16a59001-fa09-4cfb-bfc2-fcddd69642a9">
 
