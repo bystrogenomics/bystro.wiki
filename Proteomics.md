@@ -5,17 +5,19 @@
   - CT: This is the format we should expect (except we will request the row names are gene not gene|uniprot_id):
     <img width="376" alt="Screenshot 2023-09-05 at 1 56 09 PM"  src="https://github.com/bystrogenomics/bystro/assets/5543229/16a59001-fa09-4cfb-bfc2-fcddd69642a9">
 
-2. Using our Python API, submits a batch request to join this protein abundance file on a Bystro annotation (by annotation name, or id) after authenticating with our Python API.
+2. We create a Python cli tool/api library function, which submits a batch request filter the protein abundance file using Bystro annotations.
+  - This requires the user to first authenticate using our existing Python API for authentication
   - The batch submission requires:
     - user id
     - path to protein abundance file or multipart file upload stream of the protein abundance file if local (in v1 ok to support 1 only)
     - the job id
     - basename for the output
+    - the query string query
 
 3. The job is processed through our API server, which results in a beanstalkd submission to our cluster, where the filtering of the protein abundance file happens, resulting in a new protein abundance file written to disk, and a path for that file returned to the user.
   - We re-use the code (duplication is OK for v1) from bystro/search/save/handler.py for handling the scrolling through annotation index
   - We pull down the annotation index as in bystro/search/save/handler.py, and add the protein abundance values
   - We persist these values on EFS, return a path to the results
 
-4. A Python CLI/API tool/library function is created to allow the user to pull down the filtered protein abundance results using the user id and the job basename.
+4. We create a Python CLI/API tool/library function to allow the user to pull down the filtered protein abundance results using the user id and the job basename.
 
