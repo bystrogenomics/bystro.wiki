@@ -5,7 +5,7 @@
   - CT: This is the format we should expect (except we will request the row names are gene not gene|uniprot_id):
     <img width="376" alt="Screenshot 2023-09-05 at 1 56 09 PM"  src="https://github.com/bystrogenomics/bystro/assets/5543229/16a59001-fa09-4cfb-bfc2-fcddd69642a9">
 
-2. We create a Python cli tool/api library function, which submits a batch request filter the protein abundance file using Bystro annotations.
+2. We create a Python cli tool/api library function, which submits a batch request to filter the protein abundance file using a Bystro annotation.
   - This requires the user to first authenticate using our existing Python API for authentication
   - The batch submission requires:
     - user id
