@@ -13,7 +13,7 @@
     - the job id
     - basename for the output
     - the query string query
-  - The batch submission API function will follow the existing [create_job function](https://github.com/bystrogenomics/bystro/blob/ff8a5104abd32b0e21ab479f43dbcd3e54f1a0b8/python/python/bystro/api/cli.py#L166C5-L166C15), with the `payload` containing the filtering job basename, the query string query, and the `files` array containing the list of files (in our case this is 1 file)
+  - The batch submission API function will follow the existing [create_job function](https://github.com/bystrogenomics/bystro/blob/master/python/python/bystro/api/cli.py#L367), with the `payload` containing the filtering job basename, the query string query, and the `files` array containing the list of files (in our case this is 1 file)
 
 3. The job is processed through our API server, which results in a beanstalkd submission to our cluster, where the filtering of the protein abundance file happens, resulting in a new protein abundance file written to disk, and a path for that file returned to the user.
   - We re-use the code (duplication is OK for v1) from bystro/search/save/handler.py for handling the scrolling through annotation index
