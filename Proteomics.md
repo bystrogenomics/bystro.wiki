@@ -24,7 +24,7 @@
   - Will require authentication just like item 2. See [get_job](https://github.com/bystrogenomics/bystro/blob/ff8a5104abd32b0e21ab479f43dbcd3e54f1a0b8/python/python/bystro/api/cli.py#L120) for another reference point. 
   - In this function we'll want to either persist the file stream from the API server to a local file (if the user specifies a local file path), else write to stdout.
 
-# Proteomics Upload API design
+# Proteomics Upload API Design
 
 ## How do proteomics datasets relate to genetic annotations?
 A proteomic dataset could be analyzed either in isolation, or jointly with a genomic dataset that describes the same samples.  For example, a researcher might ask: "which proteins show the greatest difference in expression between cases and controls?" which would require only proteomic data to answer.  Or a researcher could ask: "what is the expression of protein X in samples with any missense mutation in gene Y?" which would require the integration of proteomic and genomic data.
