@@ -1,6 +1,6 @@
 # Liability Threshold Model For Multiple Diseases
 
-##Generative Process for Simulating Allele Counts in a Bivariate Liability Threshold Model
+## Generative Process for Simulating Allele Counts in a Bivariate Liability Threshold Model
 ### Step 1: Initialize Parameters
 
 - Sample Size (N): Total number of individuals in the population.
