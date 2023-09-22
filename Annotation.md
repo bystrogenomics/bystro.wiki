@@ -10,35 +10,13 @@ A somewhat simplified view of the YAML configuration is below
 ```yaml
 ---
   assembly: hg38
-  chromosomes:
-  - chr1
   database_dir: /path/to/embedded/database
-  fileProcessors:
-    snp:
-      args: --emptyField ! --minGq .95
-      program: bystro-snp
-    vcf:
-      args: --emptyField ! --sample %sampleList% --keepPos --keepId
-      program: bystro-vcf
-  files_dir: /path/to/raw/files
-  statistics:
-    dbSNPnameField: dbSNP.name
-    exonicAlleleFunctionField: refSeq.exonicAlleleFunction
-    outputExtensions:
-      json: .statistics.json
-      qc: .statistics.qc.tsv
-      tab: .statistics.tsv
-    programPath: bystro-stats
-    refTrackField: ref
-    siteTypeField: refSeq.siteType
-  temp_dir: /tmp
   tracks:
     outputOrder:
     - ref
     - refSeq
     - cadd
     - gnomad.genomes
-    - clinvar
     tracks:
     - name: ref
       type: reference
