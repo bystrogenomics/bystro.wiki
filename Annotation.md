@@ -3,7 +3,9 @@
 The Bystro annotator is a program that adds information/features/annotations to genetic variants.
 
 ## Modifying Annotation Features
-The features that Bystro can annotated are defined in a YAML configuration file. A somewhat simplified view of the YAML configuration is below
+The features that Bystro can annotate are defined in a YAML configuration file. This is a static definition of the maximum set of features that Bystro can provide, and this YAML is passed as an argument during annotation.
+
+A somewhat simplified view of the YAML configuration is below
 
 ```yaml
 ---
@@ -36,32 +38,13 @@ The features that Bystro can annotated are defined in a YAML configuration file.
     - refSeq
     - cadd
     - gnomad.genomes
-    - gnomad.exomes
-    - dbSNP
     - clinvar
     tracks:
-    - local_files:
-      - chr*.fa.gz
-      name: ref
+    - name: ref
       type: reference
-    - build_author: ec2-user
-      build_date: 2019-09-22T04:22:00
-      local_files:
-      - whole_genome_SNVs.tsv.chr*.organized-by-chr.txt.sorted.txt.gz
-      name: cadd
-      sorted: 1
+    - name: cadd
       type: cadd
-    - build_field_transformations:
-        description: split [;]
-        ensemblID: split [;]
-        kgID: split [;]
-        mRNA: split [;]
-        protAcc: split [;]
-        rfamAcc: split [;]
-        spDisplayID: split [;]
-        spID: split [;]
-        tRnaName: split [;]
-      features:
+    - features:
       - name
       - name2
       - description
@@ -73,25 +56,9 @@ The features that Bystro can annotated are defined in a YAML configuration file.
       - rfamAcc
       - tRnaName
       - ensemblID
-      join:
-        features:
-        - alleleID
-        - phenotypeList
-        - clinicalSignificance
-        - type
-        - origin
-        - numberSubmitters
-        - reviewStatus
-        - chromStart
-        - chromEnd
-        track: clinvar
-      local_files:
-      - hg19.kgXref.chr*.gz
       name: refSeq
       type: gene
-    - build_row_filters:
-        AS_FilterStatus: == PASS
-      features:
+    - features:
       - alt
       - id
       - af: number
@@ -116,31 +83,6 @@ The features that Bystro can annotated are defined in a YAML configuration file.
       - af_sas: number
       - af_male: number
       - af_female: number
-      fieldMap:
-        AF: af
-        AF_AFR: af_afr
-        AF_AMR: af_amr
-        AF_ASJ: af_asj
-        AF_EAS: af_eas
-        AF_FIN: af_fin
-        AF_Female: af_female
-        AF_Male: af_male
-        AF_NFE: af_nfe
-        AF_OTH: af_oth
-        AF_SAS: af_sas
-        AN: an
-        AN_AFR: an_afr
-        AN_AMR: an_amr
-        AN_ASJ: an_asj
-        AN_EAS: an_eas
-        AN_FIN: an_fin
-        AN_Female: an_female
-        AN_Male: an_male
-        AN_NFE: an_nfe
-        AN_OTH: an_oth
-        AN_SAS: an_sas
-      local_files:
-      - gnomad.genomes.r2.1.1.sites.*.vcf.bgz
       name: gnomad.genomes
       type: vcf
 ```
@@ -149,5 +91,20 @@ There are a number of moving pieces here, so let's focus on the piece related to
 1. There is a top-level `tracks` object, which has 2 keys: `outputOrder` and `tracks`
 2. The inner `tracks` is an array of track definitions. You can think of a track as a set of features that come from one input source, e.g. CADD, dbSNP, gnomAD, etc.
 3. Each track has a few key properties:
-  * `name` that 
-2. The `outputOrder` must contain every `name
+  * `name` that defines the track name
+  * `type` one of a series of types (e.g. sparse, gene, vcf, cadd, etc.) , which we'll describe in a separate section of this document
+  * `features` for tracks that have more than 1 grouping of information (such as refSeq, which has the transcript `name`, the gene label in `name2`, the transcript description in `description` and so on)
+4. The `outputOrder` must contain every list `name` in the inner `tracks` array
+
+YAML configuration files can be modified. Adding to them (defining new tracks or features) requires a build step, which pre-compiles the track's input data into a super fast embedded database, which enables millions of queries per minute on even modest machines.
+
+But removing annotations is quite a bit easier. Let's say you were using the above YAML and didn't really care about the `description` annotation in the `refSeq` track, which contains a long-form description of a transcript. Just remove the line `- description` from the `name: refSeq` track's `features` array.
+
+Similarly, entire tracks can be dropped. If we wanted to annotate our VCF without CADD scores, we would remove:
+
+```yaml
+    - name: cadd
+      type: cadd
+```
+
+from the inner `tracks` array, and remove `- cadd` from `outputOrder`.
