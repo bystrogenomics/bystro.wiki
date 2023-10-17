@@ -24,6 +24,11 @@
   - Will require authentication just like item 2. See [get_job](https://github.com/bystrogenomics/bystro/blob/ff8a5104abd32b0e21ab479f43dbcd3e54f1a0b8/python/python/bystro/api/cli.py#L120) for another reference point. 
   - In this function we'll want to either persist the file stream from the API server to a local file (if the user specifies a local file path), else write to stdout.
 
+## Proteomics API example
+1. I query `exonic (gnomad.genomes.af:<0.1 || gnomad.exomes.af:<0.1)`
+2. I accumulate heterozygotes, homozygotes, missingGenos and refSeq.name2
+3. I filter my protein abundance table, but filtering to genes found in refSeq.name2, and zero'ing out any sample that are reference or missing, or otherwise somehow recording their zygosity/missingness because I want to know whether my protein dosage is normal variation or due to pqtl or otherwise abundance-shifting mutations in the gene body.
+
 # Proteomics Upload API Design
 
 ## How do proteomics datasets relate to genetic annotations?
