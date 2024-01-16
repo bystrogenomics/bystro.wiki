@@ -192,6 +192,3 @@ No AWS S3 support
 
 ## V2 
 Support AWS S3
-
-## Endpoints
-/proteomics/
